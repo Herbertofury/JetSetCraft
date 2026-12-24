@@ -57,7 +57,7 @@ jobs:
   provider:
     name: ${{ matrix.provider }} / Forge 1.20.1
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
