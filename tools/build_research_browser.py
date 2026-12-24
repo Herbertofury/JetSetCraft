@@ -96,8 +96,12 @@ def build() -> str:
                 raise ValueError(f'{row["id"]}: historical records must retain the legacy batch')
         elif row.get('batch') not in pass_ids:
             raise ValueError(f'{row["id"]}: unknown research pass')
+        elif row['checked'] != row['batch']:
+            raise ValueError(f'{row["id"]}: checked date must match its declared research pass')
     if catalogue.get('latest_batch') not in pass_ids:
         raise ValueError('latest_batch must identify a declared research pass')
+    if catalogue['latest_batch'] != max(pass_ids, key=date.fromisoformat):
+        raise ValueError('latest_batch must identify the most recent declared research pass')
     lookup = {row['id']: row for row in entries}
     path_ids: set[str] = set()
     for path in catalogue.get('listening_paths', []):
